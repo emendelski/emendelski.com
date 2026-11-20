@@ -1,4 +1,11 @@
-@import url("https://fonts.googleapis.com/css?family=Rubik:400,700");
+// Styles shared by emendelski.com and frontlabs.pl.
+@use 'sass:color';
+@use 'heart';
+
+$primary-color: #fff;
+$secondary-color: #3a484e;
+$tertiary-color: #df6f48;
+$background-color: #0f2027;
 
 *,
 *::after,
@@ -7,7 +14,6 @@
 }
 
 @keyframes wave {
-
   0%,
   100% {
     transform: rotate(0deg);
@@ -23,47 +29,50 @@
 }
 
 @keyframes jump {
-
   0% {
     transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
   }
 
   40% {
-    transform: translate3d(0, -15%, 0) scale3d(.85, 1.15, 1);
+    transform: translate3d(0, -15%, 0) scale3d(0.85, 1.15, 1);
   }
 
   100% {
-    transform: translate3d(0, -30%, 0) scale3d(1.15, .85, 1);
+    transform: translate3d(0, -30%, 0) scale3d(1.15, 0.85, 1);
   }
 }
 
-$primary-color: #fff;
-$secondary-color: #3A484E;
-$tertiary-color: #df6f48;
-
 html {
   box-sizing: border-box;
-  // overflow: hidden;
   font-size: 150%;
 
-  @media (min-width: 990px) {
+  @media (width >= 990px) {
     font-size: 175%;
   }
 
-  @media (min-width: 1200px) {
+  @media (width >= 1200px) {
     font-size: 200%;
   }
 }
 
 body {
-  background: #0F2027;
-  background: /* postcss-gradient */ radial-gradient(
-    circle at bottom left,
-    $secondary-color,
-    ease-in-out,
-    #0F2027
-  );
-  font-family: Rubik, sans-serif;
+  // Ease-in-out radial gradient, precomputed (formerly postcss-easing-gradients).
+  background: $background-color
+    radial-gradient(
+      circle at bottom left,
+      #3a484e 0%,
+      #39474d 10%,
+      #36454b 20%,
+      #324147 30%,
+      #2c3b41 40%,
+      #25343b 50%,
+      #1d2d34 60%,
+      #17272e 70%,
+      #13232a 80%,
+      #102128 90%,
+      #0f2027 100%
+    );
+  font-family: 'Rubik Variable', sans-serif;
   margin: 0;
   color: $primary-color;
   width: 100vw;
@@ -74,36 +83,33 @@ body {
   justify-content: flex-start;
   overscroll-behavior: none;
 
-  @media (min-width: 1000px) {
+  @media (width >= 1000px) {
     padding: 3rem;
   }
 }
 
-@import "heart";
-
 ::selection {
-  background-color: #70163C;
+  background-color: #70163c;
 }
 
 .content {
-
   .decoration {
     display: inline-block;
     transform-origin: 50% 50%;
     font-style: normal;
     min-width: 1rem;
-    margin-right: .5rem;
+    margin-right: 0.5rem;
 
     &--box {
-      transform-origin: 50% 100%
+      transform-origin: 50% 100%;
     }
   }
 
   > h1 {
-    letter-spacing: .1em;
+    letter-spacing: 0.1em;
     line-height: 1;
     margin-top: 0;
-    margin-bottom: .75rem;
+    margin-bottom: 0.75rem;
     font-size: 2.25rem;
     font-weight: 700;
   }
@@ -113,13 +119,8 @@ body {
     line-height: 1.25;
     font-weight: 400;
     margin-top: 0;
-    color: rgba($primary-color, .75);
+    color: color.change($primary-color, $alpha: 0.75);
     margin-bottom: 2em;
-    max-width: 12rem;
-
-    @media (min-width: 400px) {
-      max-width: none;
-    }
 
     + h2 {
       margin-top: -1.75rem;
@@ -127,14 +128,13 @@ body {
 
     > .more {
       position: relative;
-      transition: color .25s;
-      padding: 0 .15rem;
+      transition: color 0.25s;
+      padding: 0 0.15rem;
       user-select: none;
 
-      @media (min-width: 1368px) {
-
+      @media (width >= 1368px) {
         &::before {
-          content: "";
+          content: '';
           display: block;
           position: absolute;
           height: 1.25em;
@@ -143,23 +143,23 @@ body {
           bottom: 0;
           z-index: -1;
           background-color: $tertiary-color;
-          transition: width .25s;
+          transition: width 0.25s;
         }
 
         &::after {
-          content: "... and this is just a glimpse.";
+          content: '... and this is just a glimpse.';
           position: absolute;
           display: block;
           bottom: 100%;
-          margin-bottom: .25em;
+          margin-bottom: 0.25em;
           left: 0;
-          font-size: .75rem;
+          font-size: 0.75rem;
           width: 120%;
-          letter-spacing: -.025em;
+          letter-spacing: -0.025em;
           opacity: 0;
-          transition: opacity .3s;
+          transition: opacity 0.3s;
           color: $primary-color;
-          padding: 0 .15rem;
+          padding: 0 0.15rem;
         }
 
         &:hover {
@@ -177,13 +177,6 @@ body {
     }
   }
 
-  > strong {
-    display: block;
-    font-size: 1.125em;
-    margin-bottom: .25em;
-    letter-spacing: .1em;
-  }
-
   a {
     color: $tertiary-color;
     text-decoration: underline;
@@ -191,7 +184,7 @@ body {
 
     &,
     & > span {
-      transition: color .25s;
+      transition: color 0.25s;
     }
 
     > span {
@@ -200,7 +193,6 @@ body {
 
     &:hover,
     &:focus {
-
       &,
       & > span {
         color: $tertiary-color;
@@ -208,7 +200,31 @@ body {
     }
 
     &:focus {
-      outline: 1px dotted currentColor;
+      outline: 1px dotted currentcolor;
+    }
+  }
+}
+
+.small {
+  font-size: 0.75rem;
+  max-width: 30rem;
+  margin-top: -1rem;
+  line-height: 1.5;
+  color: color.change($primary-color, $alpha: 0.75);
+}
+
+.handle {
+  &::after {
+    content: '💪🏼';
+    margin-left: 0.25em;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  &:focus,
+  &:hover {
+    &::after {
+      opacity: 1;
     }
   }
 }
@@ -220,7 +236,7 @@ body {
   pointer-events: none;
   margin-bottom: 0;
 
-  @media (min-width: 600px) {
+  @media (width >= 600px) {
     align-items: center;
     flex-direction: row;
   }
@@ -230,13 +246,12 @@ body {
   }
 
   &:hover {
-
     .decoration--hand {
-      animation: wave .3s infinite;
+      animation: wave 0.3s infinite;
     }
 
     .decoration--box {
-      animation: jump .3s infinite alternate;
+      animation: jump 0.3s infinite alternate;
     }
   }
 
@@ -244,7 +259,7 @@ body {
     display: inline-block;
     pointer-events: all;
     margin-left: 0;
-    padding: .25em;
+    padding: 0.25em;
     position: relative;
 
     + a {
@@ -252,13 +267,13 @@ body {
     }
 
     + a::before {
-      content: "◽";
+      content: '◽';
       display: inline-block;
       position: absolute;
       left: -1.25rem;
-      color: rgba($primary-color, .5);
+      color: color.change($primary-color, $alpha: 0.5);
 
-      @media (min-width: 768px) {
+      @media (width >= 768px) {
         left: -1rem;
       }
     }
