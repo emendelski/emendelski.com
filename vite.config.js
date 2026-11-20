@@ -44,7 +44,7 @@ function siteFiles(site) {
             display: 'standalone',
           },
           null,
-          2
+          2,
         )}\n`,
       };
       const ogImage = path.join(root, 'sites', site, 'og-image.png');

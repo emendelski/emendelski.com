@@ -22,12 +22,26 @@
     "build:emendelski": "vite build --mode emendelski",
     "build:frontlabs": "vite build --mode frontlabs",
     "preview:emendelski": "vite preview --mode emendelski",
-    "preview:frontlabs": "vite preview --mode frontlabs"
+    "preview:frontlabs": "vite preview --mode frontlabs",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:html",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.scss\"",
+    "lint:html": "html-validate sites/*/index.html",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@fontsource-variable/rubik": "^5.3.0",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.14.0",
+    "html-validate": "^11.21.1",
     "lightningcss": "^1.33.0",
+    "prettier": "^3.10.1",
     "sass-embedded": "^1.108.2",
+    "stylelint": "^18.1.0",
+    "stylelint-config-standard-scss": "^18.0.0",
     "vite": "^8.3.8"
   },
   "allowScripts": {
