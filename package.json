@@ -28,7 +28,9 @@
     "lint:css": "stylelint \"src/**/*.scss\"",
     "lint:html": "html-validate sites/*/index.html",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "deploy:emendelski": "scripts/deploy.sh emendelski",
+    "deploy:frontlabs": "scripts/deploy.sh frontlabs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
