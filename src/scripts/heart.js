@@ -1,9 +1,14 @@
 // Replays the heart animation on click, tap, keyboard or mouse hover.
+const DURATION = 1000; // matches the heart animation in _heart.scss
+
 const play = heart => {
+  clearTimeout(heart.timer);
   heart.classList.remove('is-animating');
   // Force a reflow so removing and re-adding the class restarts the animation.
   void heart.offsetWidth;
   heart.classList.add('is-animating');
+  // A timer rather than animationend: with reduced motion no animation runs at all.
+  heart.timer = setTimeout(() => heart.classList.remove('is-animating'), DURATION);
 };
 
 for (const heart of document.querySelectorAll('.heart')) {
@@ -12,10 +17,4 @@ for (const heart of document.querySelectorAll('.heart')) {
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     heart.addEventListener('mouseenter', () => play(heart));
   }
-
-  heart.addEventListener('animationend', event => {
-    if (event.target === heart && !event.pseudoElement) {
-      heart.classList.remove('is-animating');
-    }
-  });
 }
