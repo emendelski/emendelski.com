@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>og:image template</title>
+    <style>
+      @font-face {
+        font-family: 'Rubik Variable';
+        font-weight: 100 900;
+        src: url('../node_modules/@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2')
+          format('woff2-variations');
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 80px 96px;
+        font-family: 'Rubik Variable', sans-serif;
+        color: #fff;
+        background: #0f2027
+          radial-gradient(
+            circle at bottom left,
+            #3a484e 0%,
+            #36454b 20%,
+            #2c3b41 40%,
+            #1d2d34 60%,
+            #13232a 80%,
+            #0f2027 100%
+          );
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1 {
+        margin: 0 0 24px;
+        font-size: 96px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: 0.1em;
+      }
+
+      p {
+        margin: 0;
+        font-size: 44px;
+        line-height: 1.4;
+        color: rgb(255 255 255 / 75%);
+      }
+
+      strong {
+        color: #fff;
+      }
+
+      .heart {
+        color: #e2264d;
+      }
+
+      .url {
+        margin-top: 48px;
+        font-size: 32px;
+        color: #df6f48;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title"></h1>
+    <p id="tagline"></p>
+    <p class="url" id="url"></p>
+    <script>
+      const sites = {
+        emendelski: {
+          title: 'Kamil Mendelski',
+          tagline: 'Web Developer with <strong>15+</strong> years of experience.<br />Vue, Nuxt, WordPress &amp; PHP.',
+          url: 'emendelski.com',
+        },
+        frontlabs: {
+          title: 'FrontLabs',
+          tagline: 'Web development created out of <span class="heart">❤</span> for frontend.<br /><strong>15+</strong> years, 150+ projects.',
+          url: 'frontlabs.pl',
+        },
+      };
+      const site = sites[new URLSearchParams(location.search).get('site')] ?? sites.emendelski;
+      document.getElementById('title').textContent = site.title;
+      document.getElementById('tagline').innerHTML = site.tagline;
+      document.getElementById('url').textContent = site.url;
+    </script>
+  </body>
+</html>
