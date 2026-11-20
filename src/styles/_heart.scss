@@ -79,8 +79,11 @@ $sparkle-r: 0.5 * $sparkle-d;
   }
 }
 
-// <button class="heart">: plays on click or tap (heart.js adds .is-animating) and on hover
-// with a mouse.
+// <button class="heart"><span class="heart-icon">❤</span></button>
+// The button keeps its size, so the pointer never slips off it while the icon shrinks (which
+// used to retrigger the hover in a loop). Only the icon scales; the bubble and sparkles hang off
+// the button and keep their full size. Plays on click, tap and keyboard (heart.js adds
+// .is-animating) and on mouse hover.
 .heart {
   position: relative;
   display: inline-block;
@@ -94,7 +97,6 @@ $sparkle-r: 0.5 * $sparkle-d;
   filter: grayscale(1);
   user-select: none;
   cursor: pointer;
-  transform-origin: 50% 100%;
   -webkit-tap-highlight-color: transparent;
   transition:
     color var(--duration-hover) ease,
@@ -141,23 +143,25 @@ $sparkle-r: 0.5 * $sparkle-d;
   }
 }
 
+.heart-icon {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
 // Reduced motion keeps only the colour change above.
 @media (prefers-reduced-motion: no-preference) {
   .heart.is-animating {
-    animation: heart 1s cubic-bezier(0.17, 0.89, 0.32, 1.49);
-
-    &::before,
-    &::after {
-      animation: inherit;
-      animation-timing-function: ease-out;
+    .heart-icon {
+      animation: heart 1s cubic-bezier(0.17, 0.89, 0.32, 1.49);
     }
 
     &::before {
-      animation-name: bubble;
+      animation: bubble 1s ease-out;
     }
 
     &::after {
-      animation-name: sparkles;
+      animation: sparkles 1s ease-out;
     }
   }
 }
