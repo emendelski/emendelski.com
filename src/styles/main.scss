@@ -30,22 +30,7 @@ html {
 }
 
 body {
-  // Ease-in-out radial gradient, precomputed (formerly postcss-easing-gradients).
-  background: $background-color
-    radial-gradient(
-      circle at bottom left,
-      #3a484e 0%,
-      #39474d 10%,
-      #36454b 20%,
-      #324147 30%,
-      #2c3b41 40%,
-      #25343b 50%,
-      #1d2d34 60%,
-      #17272e 70%,
-      #13232a 80%,
-      #102128 90%,
-      #0f2027 100%
-    );
+  background: $background-color;
   font-family: 'Rubik Variable', system-ui, sans-serif;
   margin: 0;
   color: $primary-color;
@@ -59,6 +44,33 @@ body {
 
   @media (width >= 1000px) {
     padding: 3rem;
+  }
+
+  // The gradient lives on its own fixed layer so it can move with transform alone: painted
+  // once, then animated on the compositor without repainting the page.
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transform-origin: 0 100%;
+
+    // Ease-in-out radial gradient, precomputed (formerly postcss-easing-gradients).
+    background: radial-gradient(
+      circle at bottom left,
+      #3a484e 0%,
+      #39474d 10%,
+      #36454b 20%,
+      #324147 30%,
+      #2c3b41 40%,
+      #25343b 50%,
+      #1d2d34 60%,
+      #17272e 70%,
+      #13232a 80%,
+      #102128 90%,
+      #0f2027 100%
+    );
   }
 }
 
@@ -241,6 +253,23 @@ body {
 
 // Decorative motion runs only for users who have not asked for less of it.
 @media (prefers-reduced-motion: no-preference) {
+  // Ambient "breathing" of the background light from the bottom-left corner. Scaling up from
+  // that corner never uncovers an edge; the small translate lets the light drift. The plain
+  // ease-in-out keeps the slow drift even, the strong UI curves would make its middle rush.
+  @keyframes background-breathe {
+    from {
+      transform: none;
+    }
+
+    to {
+      transform: translate3d(-4%, 4%, 0) scale(1.3);
+    }
+  }
+
+  body::before {
+    animation: background-breathe 20s ease-in-out infinite alternate;
+  }
+
   @keyframes wave {
     0%,
     100% {
