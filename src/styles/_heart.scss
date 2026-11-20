@@ -67,23 +67,38 @@ $sparkle-r: 0.5 * $sparkle-d;
   }
 }
 
-.heart-wrap {
-  margin: 0 0.25em;
-  display: inline;
-  position: relative;
+// The heart itself shrinks and pops back with an overshoot.
+@keyframes heart {
+  0%,
+  17.5% {
+    transform: scale(0.25);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
+// <button class="heart">: plays on click or tap (heart.js adds .is-animating) and on hover
+// with a mouse.
 .heart {
-  align-self: center;
   position: relative;
+  display: inline-block;
+  margin: 0 0.25em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  line-height: 1;
   color: #888;
-  font-size: 1em;
   filter: grayscale(1);
   user-select: none;
   cursor: pointer;
   transform-origin: 50% 100%;
-  left: 0;
-  bottom: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--duration-hover) ease,
+    filter var(--duration-hover) ease;
 
   &::before,
   &::after {
@@ -93,6 +108,7 @@ $sparkle-r: 0.5 * $sparkle-d;
     left: 50%;
     border-radius: 50%;
     content: '';
+    pointer-events: none;
   }
 
   &::before {
@@ -112,9 +128,22 @@ $sparkle-r: 0.5 * $sparkle-d;
     @include sparkles(1);
   }
 
-  &:hover {
+  &.is-animating {
     filter: none;
     color: #e2264d;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      filter: none;
+      color: #e2264d;
+    }
+  }
+}
+
+// Reduced motion keeps only the colour change above.
+@media (prefers-reduced-motion: no-preference) {
+  .heart.is-animating {
     animation: heart 1s cubic-bezier(0.17, 0.89, 0.32, 1.49);
 
     &::before,

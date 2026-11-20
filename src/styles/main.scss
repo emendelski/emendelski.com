@@ -3,9 +3,16 @@
 @use 'heart';
 
 $primary-color: #fff;
-$secondary-color: #3a484e;
 $tertiary-color: #df6f48;
 $background-color: #0f2027;
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-hover: 150ms;
+  --duration-reveal: 200ms;
+  --accent: #{$tertiary-color};
+}
 
 *,
 *::after,
@@ -13,46 +20,13 @@ $background-color: #0f2027;
   box-sizing: inherit;
 }
 
-@keyframes wave {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(20deg);
-  }
-
-  75% {
-    transform: rotate(-15deg);
-  }
-}
-
-@keyframes jump {
-  0% {
-    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
-  }
-
-  40% {
-    transform: translate3d(0, -15%, 0) scale3d(0.85, 1.15, 1);
-  }
-
-  100% {
-    transform: translate3d(0, -30%, 0) scale3d(1.15, 0.85, 1);
-  }
-}
-
 html {
   box-sizing: border-box;
-  font-size: 150%;
 
-  @media (width >= 990px) {
-    font-size: 175%;
-  }
-
-  @media (width >= 1200px) {
-    font-size: 200%;
-  }
+  // 24px on phones growing to 32px on wide screens; rem keeps the user's font size setting.
+  font-size: clamp(1.5rem, 1rem + 1.25vw, 2rem);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -72,11 +46,11 @@ body {
       #102128 90%,
       #0f2027 100%
     );
-  font-family: 'Rubik Variable', sans-serif;
+  font-family: 'Rubik Variable', system-ui, sans-serif;
   margin: 0;
   color: $primary-color;
-  width: 100vw;
   min-height: 100vh;
+  min-height: 100dvh;
   padding: 1rem;
   display: flex;
   align-items: flex-end;
@@ -92,190 +66,260 @@ body {
   background-color: #70163c;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .content {
-  .decoration {
-    display: inline-block;
-    transform-origin: 50% 50%;
-    font-style: normal;
-    min-width: 1rem;
-    margin-right: 0.5rem;
+  max-width: 100%;
 
-    &--box {
-      transform-origin: 50% 100%;
-    }
-  }
-
-  > h1 {
+  h1 {
     letter-spacing: 0.1em;
-    line-height: 1;
-    margin-top: 0;
-    margin-bottom: 0.75rem;
+    line-height: 1.1;
+    margin: 0 0 0.75rem;
     font-size: 2.25rem;
     font-weight: 700;
-  }
-
-  > h2 {
-    font-size: 1.125rem;
-    line-height: 1.25;
-    font-weight: 400;
-    margin-top: 0;
-    color: color.change($primary-color, $alpha: 0.75);
-    margin-bottom: 2em;
-
-    + h2 {
-      margin-top: -1.75rem;
-    }
-
-    > .more {
-      position: relative;
-      transition: color 0.25s;
-      padding: 0 0.15rem;
-      user-select: none;
-
-      @media (width >= 1368px) {
-        &::before {
-          content: '';
-          display: block;
-          position: absolute;
-          height: 1.25em;
-          left: 0;
-          width: 0;
-          bottom: 0;
-          z-index: -1;
-          background-color: $tertiary-color;
-          transition: width 0.25s;
-        }
-
-        &::after {
-          content: '... and this is just a glimpse.';
-          position: absolute;
-          display: block;
-          bottom: 100%;
-          margin-bottom: 0.25em;
-          left: 0;
-          font-size: 0.75rem;
-          width: 120%;
-          letter-spacing: -0.025em;
-          opacity: 0;
-          transition: opacity 0.3s;
-          color: $primary-color;
-          padding: 0 0.15rem;
-        }
-
-        &:hover {
-          color: $primary-color;
-
-          &::before {
-            width: 100%;
-          }
-
-          &::after {
-            opacity: 1;
-          }
-        }
-      }
-    }
+    text-wrap: balance;
   }
 
   a {
     color: $tertiary-color;
     text-decoration: underline;
     text-decoration-color: $tertiary-color;
-
-    &,
-    & > span {
-      transition: color 0.25s;
-    }
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.15em;
+    transition: color var(--duration-hover) ease;
 
     > span {
       color: $primary-color;
+      transition: color var(--duration-hover) ease;
     }
 
-    &:hover,
-    &:focus {
-      &,
-      & > span {
+    &:focus-visible,
+    &:focus-visible > span {
+      color: $tertiary-color;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover,
+      &:hover > span {
         color: $tertiary-color;
       }
     }
-
-    &:focus {
-      outline: 1px dotted currentcolor;
-    }
   }
 }
 
-.small {
-  font-size: 0.75rem;
-  max-width: 30rem;
-  margin-top: -1rem;
-  line-height: 1.5;
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.4;
   color: color.change($primary-color, $alpha: 0.75);
-}
+  margin: 0 0 0.5em;
+  text-wrap: balance;
 
-.handle {
-  &::after {
-    content: '💪🏼';
-    margin-left: 0.25em;
-    opacity: 0;
-    transition: opacity 0.25s;
+  strong {
+    color: $primary-color;
   }
 
-  &:focus,
-  &:hover {
-    &::after {
-      opacity: 1;
+  &:last-of-type {
+    margin-bottom: 1.5em;
+  }
+}
+
+// "HTML/CSS & Vue" highlight with a hint above it, wide screens with a mouse only.
+.more {
+  position: relative;
+  padding: 0 0.15rem;
+
+  &::before,
+  &::after {
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+  }
+
+  &::before {
+    content: '';
+    inset: auto 0 0;
+    height: 1.25em;
+    z-index: -1;
+    background-color: $tertiary-color;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-reveal) var(--ease-out);
+  }
+
+  &::after {
+    content: '… and this is just a glimpse.';
+    bottom: 100%;
+    margin-bottom: 0.25em;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: $primary-color;
+    padding: 0 0.15rem;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (width >= 1368px) {
+    transition: color var(--duration-hover) ease;
+
+    &:hover {
+      color: $primary-color;
+
+      &::before {
+        transform: scaleX(1);
+      }
+
+      &::after {
+        opacity: 1;
+        transform: none;
+        transition-duration: var(--duration-reveal);
+      }
     }
   }
 }
 
 .nav {
   display: flex;
-  justify-content: flex-start;
-  flex-direction: column;
-  pointer-events: none;
-  margin-bottom: 0;
+  flex-flow: column wrap;
+  align-items: flex-start;
+  gap: 0.25em 1.5rem;
+  margin: 0;
 
   @media (width >= 600px) {
-    align-items: center;
     flex-direction: row;
+    align-items: center;
   }
 
   + .nav {
     margin-top: 1em;
   }
 
-  &:hover {
-    .decoration--hand {
-      animation: wave 0.3s infinite;
-    }
-
-    .decoration--box {
-      animation: jump 0.3s infinite alternate;
-    }
-  }
-
   > a {
     display: inline-block;
-    pointer-events: all;
-    margin-left: 0;
     padding: 0.25em;
     position: relative;
 
+    // Square separator between links.
     + a {
       margin-left: 1.5rem;
-    }
 
-    + a::before {
-      content: '◽';
-      display: inline-block;
-      position: absolute;
-      left: -1.25rem;
-      color: color.change($primary-color, $alpha: 0.5);
+      @media (width >= 600px) {
+        margin-left: 0;
+      }
 
-      @media (width >= 768px) {
-        left: -1rem;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: -0.9rem;
+        width: 0.3em;
+        height: 0.3em;
+        background-color: color.change($primary-color, $alpha: 0.5);
+        transform: translateY(-50%);
       }
     }
   }
+}
+
+.decoration {
+  display: inline-block;
+  min-width: 1rem;
+  margin-right: 0.5rem;
+  transform-origin: 50% 50%;
+
+  &--box {
+    transform-origin: 50% 100%;
+  }
+}
+
+// Decorative motion runs only for users who have not asked for less of it.
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes wave {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+
+    25% {
+      transform: rotate(20deg);
+    }
+
+    75% {
+      transform: rotate(-15deg);
+    }
+  }
+
+  @keyframes jump {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+
+    20% {
+      transform: translate3d(0, -15%, 0) scale3d(0.85, 1.15, 1);
+    }
+
+    50% {
+      transform: translate3d(0, -30%, 0) scale3d(1.15, 0.85, 1);
+    }
+  }
+
+  // One short play per hover or keyboard focus instead of an endless loop.
+  .nav:has(a:focus-visible),
+  .nav:has(a:hover) {
+    .decoration--hand {
+      animation: wave 300ms var(--ease-in-out) 2;
+    }
+
+    .decoration--box {
+      animation: jump 600ms var(--ease-in-out);
+    }
+  }
+}
+
+// frontlabs.pl
+.small {
+  font-size: 0.75rem;
+  max-width: 65ch;
+  margin: 0 0 1.5em;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: color.change($primary-color, $alpha: 0.75);
+
+  strong {
+    color: $primary-color;
+  }
+
+  p {
+    margin: 0 0 1em;
+  }
+}
+
+.handle::after {
+  content: '💪🏼';
+  display: inline-block;
+  margin-left: 0.25em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .handle:hover::after {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--duration-reveal);
+  }
+}
+
+// Keeps "out of ❤ for" together; the heart button is a line break opportunity otherwise.
+.nowrap {
+  white-space: nowrap;
 }
