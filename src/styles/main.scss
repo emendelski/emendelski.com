@@ -85,14 +85,16 @@ body {
 
   a {
     color: $tertiary-color;
-    text-decoration: underline;
-    text-decoration-color: $tertiary-color;
-    text-decoration-thickness: from-font;
-    text-underline-offset: 0.15em;
+    text-decoration: none;
     transition: color var(--duration-hover) ease;
 
-    > span {
+    // Underline only the label, not the emoji and the space next to it.
+    > span:not(.decoration) {
       color: $primary-color;
+      text-decoration: underline;
+      text-decoration-color: $tertiary-color;
+      text-decoration-thickness: from-font;
+      text-underline-offset: 0.15em;
       transition: color var(--duration-hover) ease;
     }
 
@@ -115,7 +117,7 @@ body {
   line-height: 1.4;
   color: color.change($primary-color, $alpha: 0.75);
   margin: 0 0 0.5em;
-  text-wrap: balance;
+  text-wrap: pretty;
 
   strong {
     color: $primary-color;
@@ -129,7 +131,6 @@ body {
 // "HTML/CSS & Vue" highlight with a hint above it, wide screens with a mouse only.
 .more {
   position: relative;
-  padding: 0 0.15rem;
 
   &::before,
   &::after {
@@ -165,6 +166,7 @@ body {
   }
 
   @media (hover: hover) and (pointer: fine) and (width >= 1368px) {
+    padding: 0 0.15rem;
     transition: color var(--duration-hover) ease;
 
     &:hover {
