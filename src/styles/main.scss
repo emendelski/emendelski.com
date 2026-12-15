@@ -5,6 +5,7 @@
 $primary-color: #fff;
 $tertiary-color: #df6f48;
 $background-color: #0f2027;
+$glow-color: #36454b; // the gradient along the bottom edge, where its light sits
 
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -27,30 +28,84 @@ html {
   font-size: clamp(1.5rem, 1rem + 1.25vw, 2rem);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  // The canvas colour. It sits on html, not body: a body background would paint over the
+  // z-index: -1 gradient.
+  background: $background-color;
+  overscroll-behavior: none;
+
+  // Any overflow value other than visible on html stops body's overflow (clip, below) from
+  // being moved to the viewport, where it would stop the page from scrolling.
+  overflow-x: hidden;
+
+  // iOS 26+ Safari paints the strip under its status bar (seen at the top of the page) and the
+  // strip under its floating toolbar (seen at the end of the page) in the canvas colour, and so
+  // does the bounce past either end. Phones fade the gradient's edges to two fixed colours
+  // (body::after) and switch the canvas between them halfway down: dark for the top, the
+  // light of the bottom edge for the end. Without scroll-driven animations it stays dark.
+  @media (width < 600px) {
+    @supports (animation-timeline: scroll()) {
+      animation: canvas-follows-scroll steps(2, jump-none) both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes canvas-follows-scroll {
+  from {
+    background-color: $background-color;
+  }
+
+  to {
+    background-color: $glow-color;
+  }
+}
+
+// Keeps a gap of at least $min from the top and the sides, and more where the notch or the
+// rounded corners need it (viewport-fit=cover lets the page draw under them). The bottom adds
+// $min on top of the home indicator area, so the last link never sits right against it.
+@mixin safe-padding($min) {
+  padding: max(#{$min}, env(safe-area-inset-top)) max(#{$min}, env(safe-area-inset-right))
+    calc(#{$min} + env(safe-area-inset-bottom)) max(#{$min}, env(safe-area-inset-left));
 }
 
 body {
-  background: $background-color;
+  position: relative;
   font-family: 'Rubik Variable', system-ui, sans-serif;
   margin: 0;
   color: $primary-color;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 1rem;
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
   overscroll-behavior: none;
 
-  @media (width >= 1000px) {
-    padding: 3rem;
+  // Clips the breathing gradient, which scales past the page, without making the page longer.
+  overflow: clip;
+
+  // On phones the page reaches under the floating toolbar even when its content is short, so at
+  // the top of the page only the status bar strip shows the canvas, never both strips at once
+  // (they need different colours, see html). iOS 27 Safari keeps the safe-area insets at 0 and
+  // leaves the toolbar strip out of every viewport unit: on an iPhone 17 Pro 100lvh is 754px,
+  // while the page must be 812px to fill the strip. 64px covers the 58px the toolbar takes.
+  @media (width < 600px) {
+    min-height: calc(100lvh + 64px);
   }
 
-  // The gradient lives on its own fixed layer so it can move with transform alone: painted
-  // once, then animated on the compositor without repainting the page.
+  @include safe-padding(1rem);
+
+  @media (width >= 1000px) {
+    @include safe-padding(3rem);
+  }
+
+  // The gradient lives on its own layer so it can move with transform alone: painted once,
+  // then animated on the compositor without repainting the page. It scrolls with the page
+  // rather than being fixed: iOS 26 Safari does not draw fixed elements under its status bar
+  // and floating toolbar, and showed flat strips of the canvas colour there instead.
   &::before {
     content: '';
-    position: fixed;
+    position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
@@ -71,6 +126,25 @@ body {
       #102128 90%,
       #0f2027 100%
     );
+  }
+
+  // Phones only: fades the top of the page to the dark canvas colour and its bottom to the
+  // glow colour, whatever the breathing does to the gradient, so the strips iOS Safari paints
+  // above and below the page continue it without a step (see html).
+  @media (width < 600px) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        $background-color,
+        color.change($background-color, $alpha: 0) 25vh,
+        color.change($glow-color, $alpha: 0) calc(100% - 15vh),
+        $glow-color
+      );
+    }
   }
 }
 
